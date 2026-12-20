@@ -103,7 +103,7 @@ select option{background:var(--card)}
   <div class="meta"><span id="words"></span><span id="dur"></span></div>
 
   <div class="grid">
-    <div class="f"><label><span data-t="speed">السرعة</span><b id="spV"></b></label><input type="range" id="speed" min="1" max="10" step="1" value="4"></div>
+    <div class="f"><label><span data-t="speed">السرعة</span><b id="spV"></b></label><input type="range" id="speed" min="1" max="20" step="1" value="8"></div>
     <div class="f"><label><span data-t="size">حجم الخط</span><b id="szV"></b></label><input type="range" id="size" min="22" max="64" step="2" value="34"></div>
     <div class="f"><label><span data-t="area">مساحة النص</span><b id="arV"></b></label><input type="range" id="area" min="25" max="70" step="5" value="42"></div>
     <div class="f"><label><span data-t="camera">الكاميرا</span></label>
@@ -329,14 +329,14 @@ function resetScroll(){y=-$('prompt').clientHeight*.30;place()}
 function loop(t){
   if(!running)return;
   const dt=last?Math.min(64,t-last):16;last=t;
-  y+=speed*speed*0.9*dt/16*0.55+speed*0.25*dt/16;
+  y+=5*Math.pow(1.2,speed-1)*dt/1000; // px per second: 1 → 5, 8 → 18, 20 → 160
   const max=$('text').scrollHeight-$('prompt').clientHeight*.25;
   if(y>max){y=max;running=false}
   place();raf=requestAnimationFrame(loop);
 }
 function play(){if(running)return;running=true;last=0;raf=requestAnimationFrame(loop)}
 function pause(){running=false;cancelAnimationFrame(raf)}
-const setSpd=d=>{speed=Math.min(10,Math.max(1,speed+d));$('spO').textContent=speed;store.set('speed',speed);$('speed').value=speed};
+const setSpd=d=>{speed=Math.min(20,Math.max(1,speed+d));$('spO').textContent=speed;store.set('speed',speed);$('speed').value=speed};
 $('slow').onclick=()=>setSpd(-1);$('fast').onclick=()=>setSpd(1);
 
 // tap to pause, drag to scrub
